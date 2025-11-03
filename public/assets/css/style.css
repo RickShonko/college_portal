@@ -1,0 +1,150 @@
+/* ----------------------------
+   GENERAL PAGE STYLING
+----------------------------- */
+
+/* Reset default browser margins and padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Page background - soft gradient */
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #0077b6, #90e0ef);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container for the form card */
+.container {
+  background: #ffffff;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+.form-container {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  width: 320px;
+  text-align: center;
+}
+
+/* Page title */
+.container h2 {
+  margin-bottom: 20px;
+  color: #0077b6;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* Message text (success/error) */
+p {
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+/* ----------------------------
+   FORM INPUTS AND BUTTONS
+----------------------------- */
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+/* Input hover/focus effects */
+input:focus {
+  border-color: #0077b6;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 119, 182, 0.4);
+}
+
+/* Submit button */
+button {
+  width: 100%;
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  padding: 12px 0;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect on button */
+button:hover {
+  background-color: #005f87;
+}
+
+/* ----------------------------
+   LINKS AND FOOTER TEXT
+----------------------------- */
+a {
+  color: #0077b6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Small footer text (below forms) */
+.container p:last-child {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* ----------------------------
+   ANIMATIONS
+----------------------------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ----------------------------
+   RESPONSIVE DESIGN
+----------------------------- */
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+    padding: 20px;
+  }
+  .container h2 {
+    font-size: 1.5rem;
+  }
+}
