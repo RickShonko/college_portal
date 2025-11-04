@@ -2,6 +2,8 @@ student_portal/
 │
 ├── config/
 │   └── config.php               # Database connection and constants
+    └── Database.md
+    └── db.php.md
 │
 ├── public/
 │   ├── index.php                # Landing page (redirects to login if not logged in)
@@ -9,6 +11,8 @@ student_portal/
 │   ├── register.php             # Registration form
 │   ├── dashboard.php            # Main student dashboard
 │   ├── logout.php               # Logout script
+    ├── forgot_password.php
+    ├── reset_password.php
 │   ├── assets/
 │   │   ├── css/
 │   │   │   └── style.css
@@ -35,3 +39,4 @@ student_portal/
 │   └── schema.sql               # Database schema (tables for users, courses, etc.)
 │
 └── README.md
+└── structure.md
