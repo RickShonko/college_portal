@@ -1,5 +1,7 @@
 student_portal/
 │
+├── admin/
+    └── admin_add_student.php
 ├── config/
 │   └── config.php               # Database connection and constants
     └── Database.md

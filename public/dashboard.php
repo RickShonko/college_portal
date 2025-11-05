@@ -559,7 +559,7 @@ if ($details_result->num_rows > 0) {
                 <div class="message-content">
                     Hello! I'm your student assistant. How can I help you today? 
                     <br><br>
-                    <em>(Note: AI chatbot will be implemented soon. This is a placeholder interface.)</em>
+                    <!--<em>(Note: AI chatbot will be implemented soon. This is a placeholder interface.)</em>-->
                 </div>
             </div>
         </div>
@@ -599,12 +599,28 @@ if ($details_result->num_rows > 0) {
             // Show typing indicator
             showTypingIndicator();
 
-            // Simulate bot response (replace with actual API call later)
-            setTimeout(() => {
+            // Send to API
+            fetch('chatbot_api.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: message })
+            })
+            .then(response => response.json())
+            .then(data => {
                 hideTypingIndicator();
-                const botResponse = "Thank you for your message! The AI chatbot is currently under development. Soon I'll be able to help you with course information, schedules, and answer your questions!";
-                addMessage(botResponse, 'bot');
-            }, 1500);
+                if (data.error) {
+                    addMessage('Sorry, I encountered an error: ' + data.error, 'bot');
+                } else {
+                    addMessage(data.response, 'bot');
+                }
+            })
+            .catch(error => {
+                hideTypingIndicator();
+                addMessage('Sorry, I could not connect to the server.', 'bot');
+                console.error('Error:', error);
+            });
         }
 
         // Add message to chat

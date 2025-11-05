@@ -95,3 +95,57 @@ INSERT INTO units (unit_code, unit_name, credit_hours, semester, year_level, des
 
 -- Note: Admins will need to add student_details and student_units records
 -- for students to see their information on the dashboard
+
+-- Student Profile Schema
+-- Add these tables to your existing database
+
+-- Extended profile information
+CREATE TABLE IF NOT EXISTS student_profiles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    student_id VARCHAR(50) NOT NULL,
+    profile_photo VARCHAR(255) DEFAULT 'default-avatar.png',
+    phone VARCHAR(20),
+    address TEXT,
+    city VARCHAR(100),
+    country VARCHAR(100) DEFAULT 'Kenya',
+    date_of_birth DATE,
+    gender ENUM('Male', 'Female', 'Other', 'Prefer not to say'),
+    biography TEXT,
+    interests TEXT,
+    hobbies TEXT,
+    academic_goals TEXT,
+    career_aspirations TEXT,
+    linkedin_url VARCHAR(255),
+    github_url VARCHAR(255),
+    twitter_url VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (student_id) REFERENCES users(student_id) ON DELETE CASCADE,
+    UNIQUE KEY (user_id)
+);
+
+-- Emergency contacts
+CREATE TABLE IF NOT EXISTS emergency_contacts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    contact_name VARCHAR(100) NOT NULL,
+    relationship VARCHAR(50) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    alternative_phone VARCHAR(20),
+    email VARCHAR(100),
+    address TEXT,
+    is_primary BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Create uploads directory structure
+-- You'll need to manually create this folder:
+-- C:\xampp\htdocs\college_portal\public\uploads\profiles\
+
+-- Sample data (optional)
+-- This will create a default profile entry when a user logs in for the first time
+-- The actual insertion will be handled by PHP code

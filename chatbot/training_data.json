@@ -1,0 +1,386 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey",
+        "Good morning",
+        "Good afternoon",
+        "Good evening",
+        "What's up",
+        "How are you",
+        "Is anyone there?",
+        "Greetings"
+      ],
+      "responses": [
+        "Hello! I'm your student portal assistant. How can I help you today?",
+        "Hi there! What can I do for you?",
+        "Hey! I'm here to help with any questions about your courses, units, or the student portal.",
+        "Hello! Ask me anything about your academic information."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "See you",
+        "Talk to you later",
+        "I have to go",
+        "Thanks, bye",
+        "Catch you later"
+      ],
+      "responses": [
+        "Goodbye! Feel free to reach out if you need more help.",
+        "See you later! Good luck with your studies!",
+        "Bye! Have a great day!",
+        "Take care! I'm here whenever you need assistance."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "Thanks",
+        "Thank you",
+        "That's helpful",
+        "Thanks a lot",
+        "I appreciate it",
+        "Thanks for your help",
+        "Thank you so much",
+        "Awesome, thanks",
+        "Cool, thanks"
+      ],
+      "responses": [
+        "You're welcome! Happy to help!",
+        "No problem! Let me know if you need anything else.",
+        "Glad I could help! Feel free to ask more questions.",
+        "Anytime! I'm here to assist you."
+      ]
+    },
+    {
+      "tag": "about_portal",
+      "patterns": [
+        "What is this portal",
+        "Tell me about this portal",
+        "What can I do here",
+        "What is the student portal",
+        "How does this portal work",
+        "What features does this portal have",
+        "Explain this portal"
+      ],
+      "responses": [
+        "This is your Student Portal where you can view your academic information, enrolled units, credit hours, and track your academic progress. You can also chat with me for any questions!",
+        "The Student Portal allows you to access your personal and academic details, see your enrolled courses, check credit hours, and get assistance through this chatbot.",
+        "This portal helps you manage your academic life - view your course details, units, grades, and get quick answers to your questions."
+      ]
+    },
+    {
+      "tag": "view_units",
+      "patterns": [
+        "How do I view my units",
+        "Where can I see my courses",
+        "Show me my units",
+        "How to check my enrolled units",
+        "Where are my courses listed",
+        "I want to see my units",
+        "How do I find my courses"
+      ],
+      "responses": [
+        "Your enrolled units are displayed on your dashboard under the 'Enrolled Units' section. You can see the unit code, name, credits, semester, status, and grades there.",
+        "Just scroll down on your dashboard - you'll find a table showing all your enrolled units with their details.",
+        "Your units are listed in the 'Enrolled Units' table on your main dashboard page."
+      ]
+    },
+    {
+      "tag": "credit_hours",
+      "patterns": [
+        "What are credit hours",
+        "How do credit hours work",
+        "Explain credit hours",
+        "What is a credit",
+        "How many credits do I need",
+        "Tell me about credits",
+        "What are credits"
+      ],
+      "responses": [
+        "Credit hours represent the amount of work required for each unit. Typically, one credit hour equals one hour of classroom instruction per week. Most units range from 3-4 credit hours.",
+        "Credit hours measure the workload of a course. A 3-credit course usually means 3 hours of class per week plus additional study time. Check your dashboard to see your total enrolled credits.",
+        "Credits indicate how much time and effort a unit requires. Your total credits help determine if you're taking a full course load. Most students take 12-18 credits per semester."
+      ]
+    },
+    {
+      "tag": "grades",
+      "patterns": [
+        "How do I check my grades",
+        "Where are my grades",
+        "Can I see my results",
+        "How to view grades",
+        "Show me my marks",
+        "I want to see my grades",
+        "How do I access my results"
+      ],
+      "responses": [
+        "Your grades are displayed in the 'Enrolled Units' table on your dashboard, in the 'Grade' column. If a grade shows '-', it means results haven't been posted yet.",
+        "Check the 'Enrolled Units' section on your dashboard - the last column shows your grades for each unit.",
+        "Grades appear in your enrolled units table once they're published by your instructors. The grade column will show your results."
+      ]
+    },
+    {
+      "tag": "registration",
+      "patterns": [
+        "How do I register",
+        "How to register for courses",
+        "Course registration",
+        "How do I enroll in units",
+        "How to add units",
+        "Can I register for courses here",
+        "How does registration work"
+      ],
+      "responses": [
+        "Course registration is handled by the administration office. Your units are enrolled by admins based on your program requirements. Contact the admin office if you need to add or drop units.",
+        "Unit enrollment is managed by the administration. They'll register you for the appropriate courses based on your year of study and program. Check with them for any changes.",
+        "The admin office handles course registration. Your enrolled units will automatically appear on your dashboard once they're added to your account."
+      ]
+    },
+    {
+      "tag": "contact_admin",
+      "patterns": [
+        "How do I contact admin",
+        "Admin contact",
+        "How to reach administration",
+        "I need to talk to admin",
+        "Contact details for admin",
+        "How do I reach the admin office",
+        "Admin email",
+        "Admin phone number"
+      ],
+      "responses": [
+        "Please visit the administration office during working hours (8 AM - 5 PM, Monday-Friday) or email them. You can also check the 'Contact Us' section on the portal for specific department contacts.",
+        "You can reach the administration office by visiting them in person or checking the contact information provided on your dashboard. They're available to help with registration, grades, and other academic matters.",
+        "For administrative assistance, please visit the office or check the contact details section. The admin team can help with enrollment, academic records, and other inquiries."
+      ]
+    },
+    {
+      "tag": "password_reset",
+      "patterns": [
+        "I forgot my password",
+        "How do I reset my password",
+        "Reset password",
+        "Change password",
+        "Can't login",
+        "Forgot password",
+        "How to recover my password",
+        "Lost my password"
+      ],
+      "responses": [
+        "Use the 'Forgot Password' link on the login page to reset your password. You'll receive instructions via your registered email address.",
+        "Click on 'Forgot Password?' on the login page and follow the instructions. A password reset link will be sent to your email.",
+        "To reset your password, use the password recovery link on the login page. Make sure to check your email for the reset instructions."
+      ]
+    },
+    {
+      "tag": "account_setup",
+      "patterns": [
+        "My account is not set up",
+        "I can't see my details",
+        "Why is my dashboard empty",
+        "My information is missing",
+        "No academic details showing",
+        "Dashboard shows contact admin message",
+        "Account not complete"
+      ],
+      "responses": [
+        "If your dashboard shows a message to contact admin, it means your academic details haven't been entered into the system yet. Please visit the administration office with your student ID and registration documents.",
+        "Your account exists, but the admin team needs to add your course information and enrolled units. Contact the admin office to complete your profile setup.",
+        "Academic details are added by the administration. If you're seeing an alert message, please reach out to the admin office with your student ID so they can complete your registration."
+      ]
+    },
+    {
+      "tag": "semester_info",
+      "patterns": [
+        "What semester am I in",
+        "Current semester",
+        "Which semester is this",
+        "How do I know my semester",
+        "What's my current semester",
+        "Semester information"
+      ],
+      "responses": [
+        "Your current semester is displayed in the 'Academic Information' card on your dashboard under 'Current Semester'.",
+        "Check your dashboard - the 'Academic Information' section shows your current semester along with your year of study.",
+        "You can find your semester information in the Academic Information card on your main dashboard."
+      ]
+    },
+    {
+      "tag": "course_info",
+      "patterns": [
+        "What course am I taking",
+        "My program",
+        "What's my course",
+        "Which course am I in",
+        "Tell me my program",
+        "What am I studying",
+        "My major"
+      ],
+      "responses": [
+        "Your enrolled course/program is shown in the 'Academic Information' section of your dashboard under 'Course'.",
+        "Check the 'Academic Information' card on your dashboard - your program name is listed there.",
+        "You can find your course information in the Academic Information section on your dashboard."
+      ]
+    },
+    {
+      "tag": "year_of_study",
+      "patterns": [
+        "What year am I in",
+        "Which year of study",
+        "Am I in first year",
+        "What level am I",
+        "My year of study",
+        "Which academic year"
+      ],
+      "responses": [
+        "Your year of study is displayed on your dashboard in the 'Academic Information' card under 'Year of Study'.",
+        "Check the Academic Information section on your dashboard to see which year you're currently in.",
+        "You can find your year of study in the Academic Information card on your main dashboard page."
+      ]
+    },
+    {
+      "tag": "timetable",
+      "patterns": [
+        "Where is my timetable",
+        "How do I see my schedule",
+        "Class schedule",
+        "When are my classes",
+        "Show me my timetable",
+        "Course schedule",
+        "Class times"
+      ],
+      "responses": [
+        "The timetable feature will be added soon. For now, please check with your department or the notice board for class schedules.",
+        "Timetables are usually posted on department notice boards or sent via email. The online timetable feature is coming soon to the portal!",
+        "Currently, class schedules are available from your department office or course coordinators. We're working on adding this feature to the portal."
+      ]
+    },
+    {
+      "tag": "technical_issues",
+      "patterns": [
+        "The portal is not working",
+        "I'm having technical issues",
+        "Something is broken",
+        "Portal error",
+        "Website not loading",
+        "Technical problem",
+        "Bug report",
+        "The site isn't working properly"
+      ],
+      "responses": [
+        "I'm sorry you're experiencing technical issues. Please try refreshing the page or clearing your browser cache. If the problem persists, contact technical support.",
+        "Technical difficulties can sometimes occur. Try logging out and back in, or use a different browser. If issues continue, reach out to IT support.",
+        "Please try clearing your browser cache and cookies, then log in again. If you're still having problems, contact the IT helpdesk for assistance."
+      ]
+    },
+    {
+      "tag": "exam_info",
+      "patterns": [
+        "When are exams",
+        "Exam schedule",
+        "Exam timetable",
+        "When is my exam",
+        "Examination dates",
+        "Finals schedule",
+        "Test dates"
+      ],
+      "responses": [
+        "Exam schedules are usually posted at least 2 weeks before the examination period. Check your email and department notice boards for the official exam timetable.",
+        "The examination schedule will be published by the academic office. Keep an eye on your email and the department bulletin board for updates.",
+        "Exam dates are announced by the examinations office. You'll receive notifications via email and the information will be posted on departmental notice boards."
+      ]
+    },
+    {
+      "tag": "graduation",
+      "patterns": [
+        "When do I graduate",
+        "Graduation requirements",
+        "How many credits to graduate",
+        "Am I graduating soon",
+        "What do I need to graduate",
+        "Graduation information"
+      ],
+      "responses": [
+        "Graduation requirements vary by program but typically include completing all required units and earning the minimum total credits. Check with your academic advisor for your specific requirements.",
+        "To graduate, you need to complete all units in your program with passing grades and meet the total credit hour requirement. Your advisor can provide detailed information about your progress.",
+        "Contact your academic advisor or the registrar's office for specific graduation requirements and to check your progress toward completion."
+      ]
+    },
+    {
+      "tag": "help",
+      "patterns": [
+        "Help",
+        "I need help",
+        "Can you help me",
+        "What can you do",
+        "How can you help",
+        "Help me",
+        "I'm confused",
+        "I don't understand"
+      ],
+      "responses": [
+        "I can help you with questions about: viewing your units, understanding credit hours, checking grades, course registration, contacting administration, password resets, and general portal navigation. What do you need help with?",
+        "I'm here to assist with portal navigation, academic information, enrollment questions, and general student inquiries. What would you like to know?",
+        "I can answer questions about your courses, units, credits, grades, registration, and how to use the student portal. What specific information do you need?"
+      ]
+    },
+    {
+      "tag": "student_id",
+      "patterns": [
+        "What is my student ID",
+        "Where can I find my student ID",
+        "My student number",
+        "Show me my student ID",
+        "Student ID location",
+        "Where is my ID number"
+      ],
+      "responses": [
+        "Your student ID is displayed in the 'Personal Information' card on your dashboard.",
+        "Check the Personal Information section on your dashboard - your student ID is listed there.",
+        "You can find your student ID in the Personal Information card at the top of your dashboard."
+      ]
+    },
+    {
+      "tag": "fees",
+      "patterns": [
+        "How much are the fees",
+        "Tuition fees",
+        "How do I pay fees",
+        "Payment information",
+        "Fee structure",
+        "School fees",
+        "Cost of tuition"
+      ],
+      "responses": [
+        "Fee information and payment details are managed by the finance office. Please contact them for current fee structures and payment options.",
+        "For tuition and fee information, visit the finance office or check the official fee structure document provided during registration.",
+        "The finance department handles all fee-related queries. Contact them for specific information about tuition costs and payment schedules."
+      ]
+    },
+    {
+      "tag": "library",
+      "patterns": [
+        "Library hours",
+        "How do I access the library",
+        "Library information",
+        "Can I borrow books",
+        "Library resources",
+        "Where is the library"
+      ],
+      "responses": [
+        "The library hours and borrowing procedures are available at the library information desk. Most academic libraries are open during weekdays and limited hours on weekends.",
+        "Visit the library in person for detailed information about hours, borrowing policies, and available resources. You'll need your student ID to access library services.",
+        "Library services including book borrowing, online resources, and study spaces are available to all students. Check with the library staff for specific hours and policies."
+      ]
+    }
+  ]
+}

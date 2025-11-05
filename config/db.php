@@ -20,4 +20,15 @@ if (!$conn) {
 
 // Optional: uncomment this line for debugging successful connection
 // echo "Database connected successfully!";
+//$host = "sql100.infinityfree.com";  // Use your real host name
+//$user = "if0_40333461";        // Found in your cPanel
+//$pass = "KCBmScg3Ssc";   // The one you created
+//$dbname = "if0_40333461_student_portal"; // Your DB name
+
+//$conn = new mysqli($host, $user, $pass, $dbname);
+
+//if ($conn->connect_error) {
+//    die("Connection failed: " . $conn->connect_error);
+//}
+
 ?>
