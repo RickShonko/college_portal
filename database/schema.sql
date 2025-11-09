@@ -146,6 +146,173 @@ CREATE TABLE IF NOT EXISTS emergency_contacts (
 -- You'll need to manually create this folder:
 -- C:\xampp\htdocs\college_portal\public\uploads\profiles\
 
--- Sample data (optional)
--- This will create a default profile entry when a user logs in for the first time
--- The actual insertion will be handled by PHP code
+-- Grade Prediction & Analytics Schema
+-- Add these tables to your existing database
+
+-- Grade scale configuration
+CREATE TABLE IF NOT EXISTS grade_scale (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    grade VARCHAR(5) NOT NULL UNIQUE,
+    min_score DECIMAL(5,2) NOT NULL,
+    max_score DECIMAL(5,2) NOT NULL,
+    grade_point DECIMAL(3,2) NOT NULL,
+    description VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert standard grading scale
+INSERT INTO grade_scale (grade, min_score, max_score, grade_point, description) VALUES
+('A', 70.00, 100.00, 5.00, 'Excellent'),
+('A-', 65.00, 69.99, 4.50, 'Very Good'),
+('B+', 60.00, 64.99, 4.00, 'Good'),
+('B', 55.00, 59.99, 3.50, 'Above Average'),
+('B-', 50.00, 54.99, 3.00, 'Average'),
+('C+', 45.00, 49.99, 2.50, 'Below Average'),
+('C', 40.00, 44.99, 2.00, 'Pass'),
+('D', 35.00, 39.99, 1.50, 'Marginal Pass'),
+('E', 0.00, 34.99, 0.00, 'Fail');
+
+-- Detailed assessment records (CATs, Assignments, Exams)
+CREATE TABLE IF NOT EXISTS assessments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    unit_id INT NOT NULL,
+    assessment_type ENUM('CAT', 'Assignment', 'Exam', 'Project') NOT NULL,
+    assessment_name VARCHAR(100) NOT NULL,
+    total_marks INT NOT NULL,
+    weight_percentage DECIMAL(5,2) NOT NULL,
+    assessment_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (unit_id) REFERENCES units(id) ON DELETE CASCADE
+);
+
+-- Student assessment scores
+CREATE TABLE IF NOT EXISTS student_assessments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id VARCHAR(50) NOT NULL,
+    assessment_id INT NOT NULL,
+    score DECIMAL(5,2) NOT NULL,
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    graded_at TIMESTAMP NULL,
+    feedback TEXT,
+    FOREIGN KEY (student_id) REFERENCES users(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (assessment_id) REFERENCES assessments(id) ON DELETE CASCADE,
+    UNIQUE KEY unique_student_assessment (student_id, assessment_id)
+);
+
+-- Final unit grades (already exists in student_units, but we'll track more details)
+ALTER TABLE student_units 
+ADD COLUMN  final_score DECIMAL(5,2) DEFAULT NULL,
+ADD COLUMN  grade_point DECIMAL(3,2) DEFAULT NULL,
+ADD COLUMN  graded_at TIMESTAMP NULL;
+
+-- Semester GPA records
+CREATE TABLE IF NOT EXISTS semester_gpa (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id VARCHAR(50) NOT NULL,
+    academic_year VARCHAR(20) NOT NULL,
+    semester INT NOT NULL,
+    gpa DECIMAL(3,2) NOT NULL,
+    total_credits INT NOT NULL,
+    calculated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES users(student_id) ON DELETE CASCADE,
+    UNIQUE KEY unique_semester (student_id, academic_year, semester)
+);
+
+-- Cumulative GPA tracking
+CREATE TABLE IF NOT EXISTS cumulative_gpa (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id VARCHAR(50) NOT NULL,
+    cumulative_gpa DECIMAL(3,2) NOT NULL,
+    total_credits INT NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES users(student_id) ON DELETE CASCADE,
+    UNIQUE KEY (student_id)
+);
+
+-- Grade predictions (from ML model)
+CREATE TABLE IF NOT EXISTS grade_predictions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id VARCHAR(50) NOT NULL,
+    unit_id INT NOT NULL,
+    predicted_grade VARCHAR(5),
+    predicted_score DECIMAL(5,2),
+    confidence_level DECIMAL(5,2),
+    risk_level ENUM('Low', 'Medium', 'High') DEFAULT 'Low',
+    prediction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    is_current BOOLEAN DEFAULT TRUE,
+    FOREIGN KEY (student_id) REFERENCES users(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (unit_id) REFERENCES units(id) ON DELETE CASCADE
+);
+
+-- Academic alerts/warnings
+CREATE TABLE IF NOT EXISTS academic_alerts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id VARCHAR(50) NOT NULL,
+    alert_type ENUM('Low Performance', 'Failing Risk', 'Missing Assessment', 'GPA Warning', 'Improvement Needed') NOT NULL,
+    severity ENUM('Info', 'Warning', 'Critical') DEFAULT 'Warning',
+    title VARCHAR(200) NOT NULL,
+    message TEXT NOT NULL,
+    unit_id INT NULL,
+    is_read BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES users(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (unit_id) REFERENCES units(id) ON DELETE SET NULL
+);
+
+-- Study recommendations (AI-generated)
+CREATE TABLE IF NOT EXISTS study_recommendations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id VARCHAR(50) NOT NULL,
+    unit_id INT NULL,
+    recommendation_type ENUM('Study Time', 'Resources', 'Tutoring', 'Practice', 'Revision') NOT NULL,
+    recommendation TEXT NOT NULL,
+    priority ENUM('Low', 'Medium', 'High') DEFAULT 'Medium',
+    is_completed BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES users(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (unit_id) REFERENCES units(id) ON DELETE CASCADE
+);
+
+-- ============================================
+-- SAMPLE DATA FOR TESTING
+-- ============================================
+
+-- Sample assessments for existing units
+INSERT INTO assessments (unit_id, assessment_type, assessment_name, total_marks, weight_percentage, assessment_date) VALUES
+-- CS101 assessments
+(1, 'CAT', 'CAT 1', 30, 15.00, '2024-09-15'),
+(1, 'CAT', 'CAT 2', 30, 15.00, '2024-10-20'),
+(1, 'Assignment', 'Programming Assignment 1', 20, 10.00, '2024-09-30'),
+(1, 'Exam', 'Final Exam', 100, 60.00, '2024-12-10'),
+
+-- CS102 assessments
+(2, 'CAT', 'CAT 1', 30, 15.00, '2024-09-18'),
+(2, 'CAT', 'CAT 2', 30, 15.00, '2024-10-25'),
+(2, 'Assignment', 'Data Structures Project', 30, 20.00, '2024-11-05'),
+(2, 'Exam', 'Final Exam', 100, 50.00, '2024-12-12'),
+
+-- CS201 assessments
+(3, 'CAT', 'CAT 1', 30, 20.00, '2024-09-20'),
+(3, 'Assignment', 'Database Design', 40, 20.00, '2024-10-15'),
+(3, 'Exam', 'Final Exam', 100, 60.00, '2024-12-15'),
+
+-- CS202 assessments
+(4, 'CAT', 'CAT 1', 30, 15.00, '2024-09-22'),
+(4, 'Assignment', 'Web Project', 50, 25.00, '2024-10-30'),
+(4, 'Exam', 'Final Exam', 100, 60.00, '2024-12-18'),
+
+-- MATH101 assessments
+(5, 'CAT', 'CAT 1', 30, 20.00, '2024-09-16'),
+(5, 'CAT', 'CAT 2', 30, 20.00, '2024-10-28'),
+(5, 'Exam', 'Final Exam', 100, 60.00, '2024-12-08'),
+
+-- MATH102 assessments
+(6, 'CAT', 'CAT 1', 30, 20.00, '2024-09-19'),
+(6, 'Assignment', 'Matrix Problems', 20, 10.00, '2024-10-10'),
+(6, 'Exam', 'Final Exam', 100, 70.00, '2024-12-14');
+
+-- Note: Sample student assessment scores will be added through PHP
+-- to demonstrate the grade prediction system
+
+-- Sample academic alerts
+-- These will be generated automatically by the system based on performance
