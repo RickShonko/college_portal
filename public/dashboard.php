@@ -23,6 +23,17 @@ $user_data = $user_result->fetch_assoc();
 $student_id = $user_data['student_id'];
 $email = $user_data['email'];
 
+// Fetch profile photo
+$stmt = $conn->prepare("SELECT profile_photo FROM student_profiles WHERE user_id = ?");
+$stmt->bind_param("i", $user_id);
+$stmt->execute();
+$profile_result = $stmt->get_result();
+$profile_photo = 'default-avatar.png';
+if ($profile_result->num_rows > 0) {
+    $profile_data = $profile_result->fetch_assoc();
+    $profile_photo = $profile_data['profile_photo'];
+}
+
 // Check if student details exist (admin has entered data)
 $stmt = $conn->prepare("SELECT * FROM student_details WHERE student_id = ?");
 $stmt->bind_param("s", $student_id);
@@ -71,16 +82,25 @@ if ($details_result->num_rows > 0) {
             box-sizing: border-box;
         }
 
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            padding: 20px;
+            padding: 0;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
+            padding: 20px;
         }
 
         .header {
@@ -103,22 +123,6 @@ if ($details_result->num_rows > 0) {
             display: flex;
             align-items: center;
             gap: 15px;
-        }
-
-        .logout-btn {
-            background: #dc3545;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            text-decoration: none;
-            font-size: 14px;
-            transition: background 0.3s;
-        }
-
-        .logout-btn:hover {
-            background: #c82333;
         }
 
         .dashboard-grid {
@@ -420,13 +424,14 @@ if ($details_result->num_rows > 0) {
     </style>
 </head>
 <body>
+    <?php include('../includes/sidebar.php'); ?>
+    
     <div class="container">
         <!-- Header -->
         <div class="header">
             <h1>📚 Student Portal Dashboard</h1>
             <div class="user-info">
                 <span>Welcome, <strong><?php echo htmlspecialchars($user_name); ?></strong></span>
-                <a href="logout.php" class="logout-btn">Logout</a>
             </div>
         </div>
 
@@ -557,9 +562,7 @@ if ($details_result->num_rows > 0) {
         <div class="chat-messages" id="chatMessages">
             <div class="message bot">
                 <div class="message-content">
-                    Hello! I'm your student assistant. How can I help you today? 
-                    <br><br>
-                    <!--<em>(Note: AI chatbot will be implemented soon. This is a placeholder interface.)</em>-->
+                    Hello! I'm your student assistant. How can I help you today?
                 </div>
             </div>
         </div>
@@ -581,6 +584,7 @@ if ($details_result->num_rows > 0) {
         // Toggle chatbot
         chatbotBtn.addEventListener('click', () => {
             chatbotWidget.classList.add('active');
+            chatInput.focus();
         });
 
         closeChat.addEventListener('click', () => {
